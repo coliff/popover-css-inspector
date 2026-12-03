@@ -4,7 +4,21 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "js/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".size-limit.json"
+      - ".nvmrc"
+      - ".github/workflows/size-limit.yml"
   pull_request:
+    paths:
+      - "js/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".size-limit.json"
+      - ".nvmrc"
+      - ".github/workflows/size-limit.yml"
   workflow_dispatch:
 
 env:
@@ -13,9 +27,14 @@ env:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   size-limit:
     runs-on: ubuntu-slim
+    timeout-minutes: 10
 
     steps:
       - name: Clone repository
@@ -30,10 +49,8 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
-      - name: Build
-        run: npm run build
-
+      # No build step: size-limit measures the unminified source (see .size-limit.json)
       - name: Run size-limit
         run: npm run size

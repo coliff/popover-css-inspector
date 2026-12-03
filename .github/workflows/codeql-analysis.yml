@@ -4,15 +4,25 @@ on:
   push:
     branches:
       - main
-      - "!dependabot/**"
+    paths:
+      - "**.js"
+      - "**.cjs"
+      - ".github/workflows/codeql-analysis.yml"
   pull_request:
     branches:
       - main
-      - "!dependabot/**"
+    paths:
+      - "**.js"
+      - "**.cjs"
+      - ".github/workflows/codeql-analysis.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:
@@ -20,6 +30,7 @@ jobs:
     # Stays on ubuntu-latest: CodeQL analysis needs more CPU/RAM than ubuntu-slim provides
     runs-on: ubuntu-latest
     if: ${{ github.actor != 'dependabot[bot]' }}
+    timeout-minutes: 15
 
     permissions:
       actions: read
@@ -37,9 +48,8 @@ jobs:
         with:
           languages: "javascript"
           queries: +security-and-quality
-
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+          # JavaScript needs no build, so skip the Autobuild step
+          build-mode: none
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
