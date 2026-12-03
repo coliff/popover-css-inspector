@@ -16,6 +16,7 @@ jobs:
   publish:
     runs-on: ubuntu-slim
     if: github.repository == 'coliff/popover-css-inspector'
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
@@ -34,7 +35,7 @@ jobs:
           registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
       - name: Resolve package metadata
         id: package

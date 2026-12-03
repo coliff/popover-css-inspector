@@ -3,8 +3,7 @@ on:
   branch_protection_rule:
   schedule:
     - cron: "16 10 * * 6"
-  push:
-    branches: ["main"]
+  workflow_dispatch:
 
 permissions: read-all
 
@@ -14,6 +13,7 @@ jobs:
     # Stays on ubuntu-latest: ossf/scorecard-action is a Docker container action (ubuntu-slim has no Docker)
     runs-on: ubuntu-latest
     if: github.repository == 'coliff/popover-css-inspector'
+    timeout-minutes: 10
     permissions:
       security-events: write
       id-token: write
