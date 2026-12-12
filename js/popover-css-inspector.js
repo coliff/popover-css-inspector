@@ -39,7 +39,8 @@ function createPopovers() {
       /accent-color/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-accent-color"><td>accent-color:</td>` + `<td>${styles.getPropertyValue("accent-color")}</td></tr>`;
+        `<tr class="css-accent-color"><td>accent-color:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("accent-color"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("align-content") &&
@@ -50,7 +51,8 @@ function createPopovers() {
       /align-content/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-align-content"><td>align-content:</td>` + `<td>${styles.getPropertyValue("align-content")}</td></tr>`;
+        `<tr class="css-align-content"><td>align-content:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("align-content"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("align-items") &&
@@ -61,7 +63,8 @@ function createPopovers() {
       /align-items/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-align-items"><td>align-items:</td>` + `<td>${styles.getPropertyValue("align-items")}</td></tr>`;
+        `<tr class="css-align-items"><td>align-items:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("align-items"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("align-self") &&
@@ -71,7 +74,9 @@ function createPopovers() {
       styles.getPropertyValue("align-self") !== null &&
       /align-self/.test(showProperties)
     ) {
-      content += `<tr class="css-align-self"><td>align-self:</td>` + `<td>${styles.getPropertyValue("align-self")}</td></tr>`;
+      content +=
+        `<tr class="css-align-self"><td>align-self:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("align-self"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation") &&
@@ -79,7 +84,8 @@ function createPopovers() {
       styles.getPropertyValue("animation") !== null &&
       /(?<!-)\banimation\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-animation"><td>animation:</td>` + `<td>${styles.getPropertyValue("animation")}</td></tr>`;
+      content +=
+        `<tr class="css-animation"><td>animation:</td>` + `<td>${escapeHtml(styles.getPropertyValue("animation"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-name") &&
@@ -90,7 +96,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-name"><td>animation-name:</td>` +
-        `<td>${styles.getPropertyValue("animation-name")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-name"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-duration") &&
@@ -101,7 +107,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-duration"><td>animation-duration:</td>` +
-        `<td>${styles.getPropertyValue("animation-duration")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-duration"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-delay") &&
@@ -112,7 +118,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-delay"><td>animation-delay:</td>` +
-        `<td>${styles.getPropertyValue("animation-delay")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-delay"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-direction") &&
@@ -123,7 +129,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-direction"><td>animation-direction:</td>` +
-        `<td>${styles.getPropertyValue("animation-direction")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-direction"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-fill-mode") &&
@@ -134,7 +140,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-fill-mode"><td>animation-fill-mode:</td>` +
-        `<td>${styles.getPropertyValue("animation-fill-mode")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-fill-mode"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-iteration-count") &&
@@ -145,7 +151,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-iteration-count"><td>animation-iteration-count:</td>` +
-        `<td>${styles.getPropertyValue("animation-iteration-count")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-iteration-count"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-play-state") &&
@@ -156,7 +162,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-play-state"><td>animation-play-state:</td>` +
-        `<td>${styles.getPropertyValue("animation-play-state")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-play-state"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("animation-timing-function") &&
@@ -167,7 +173,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-animation-timing-function"><td>animation-timing-function:</td>` +
-        `<td>${styles.getPropertyValue("animation-timing-function")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("animation-timing-function"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("appearance") &&
@@ -176,7 +182,9 @@ function createPopovers() {
       styles.getPropertyValue("appearance") !== null &&
       /appearance/.test(showProperties)
     ) {
-      content += `<tr class="css-appearance"><td>appearance:</td>` + `<td>${styles.getPropertyValue("appearance")}</td></tr>`;
+      content +=
+        `<tr class="css-appearance"><td>appearance:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("appearance"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("aspect-ratio") &&
@@ -185,7 +193,8 @@ function createPopovers() {
       /aspect-ratio/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-aspect-ratio"><td>aspect-ratio:</td>` + `<td>${styles.getPropertyValue("aspect-ratio")}</td></tr>`;
+        `<tr class="css-aspect-ratio"><td>aspect-ratio:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("aspect-ratio"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("background-color") &&
@@ -208,7 +217,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-background-image"><td>background-image:</td>` +
-        `<td>${styles.getPropertyValue("background-image")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("background-image"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("background-blend-mode") &&
@@ -219,7 +228,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-background-blend-mode"><td>background-blend-mode:</td>` +
-        `<td>${styles.getPropertyValue("background-blend-mode")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("background-blend-mode"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("mix-blend-mode") &&
@@ -230,7 +239,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-mix-blend-mode"><td>mix-blend-mode:</td>` +
-        `<td>${styles.getPropertyValue("mix-blend-mode")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("mix-blend-mode"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("background-position") &&
@@ -241,7 +250,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-background-position"><td>background-position:</td>` +
-        `<td>${styles.getPropertyValue("background-position")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("background-position"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("background-repeat") &&
@@ -252,7 +261,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-background-repeat"><td>background-repeat:</td>` +
-        `<td>${styles.getPropertyValue("background-repeat")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("background-repeat"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("background-size") &&
@@ -263,7 +272,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-background-size"><td>background-size:</td>` +
-        `<td>${styles.getPropertyValue("background-size")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("background-size"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border") &&
@@ -272,7 +281,7 @@ function createPopovers() {
       styles.getPropertyValue("border") !== null &&
       /(?<!-)\bborder\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-border"><td>border:</td>` + `<td>${styles.getPropertyValue("border")}</td></tr>`;
+      content += `<tr class="css-border"><td>border:</td>` + `<td>${escapeHtml(styles.getPropertyValue("border"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border-bottom-color") &&
@@ -297,7 +306,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-border-bottom-width"><td>border-bottom-width:</td>` +
-        `<td>${styles.getPropertyValue("border-bottom-width")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("border-bottom-width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border-color") &&
@@ -320,7 +329,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-border-left-width"><td>border-left-width:</td>` +
-        `<td>${styles.getPropertyValue("border-left-width")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("border-left-width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border-radius") &&
@@ -330,7 +339,8 @@ function createPopovers() {
       !/b-radius/.test(hideProperties)
     ) {
       content +=
-        `<tr class="css-border-radius"><td>border-radius:</td>` + `<td>${styles.getPropertyValue("border-radius")}</td></tr>`;
+        `<tr class="css-border-radius"><td>border-radius:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("border-radius"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border-style") &&
@@ -339,7 +349,8 @@ function createPopovers() {
       /b-style/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-border-style"><td>border-style:</td>` + `<td>${styles.getPropertyValue("border-style")}</td></tr>`;
+        `<tr class="css-border-style"><td>border-style:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("border-style"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("border-width") &&
@@ -350,7 +361,8 @@ function createPopovers() {
       /b-width/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-border-width"><td>border-width:</td>` + `<td>${styles.getPropertyValue("border-width")}</td></tr>`;
+        `<tr class="css-border-width"><td>border-width:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("border-width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("box-shadow") &&
@@ -359,7 +371,9 @@ function createPopovers() {
       styles.getPropertyValue("box-shadow") !== null &&
       /box-shadow/.test(showProperties)
     ) {
-      content += `<tr class="css-box-shadow"><td>box-shadow:</td>` + `<td>${styles.getPropertyValue("box-shadow")}</td></tr>`;
+      content +=
+        `<tr class="css-box-shadow"><td>box-shadow:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("box-shadow"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("box-sizing") &&
@@ -368,7 +382,9 @@ function createPopovers() {
       styles.getPropertyValue("box-sizing") !== null &&
       /box-sizing/.test(showProperties)
     ) {
-      content += `<tr class="css-box-sizing"><td>box-sizing:</td>` + `<td>${styles.getPropertyValue("box-sizing")}</td></tr>`;
+      content +=
+        `<tr class="css-box-sizing"><td>box-sizing:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("box-sizing"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("clip-path") &&
@@ -377,7 +393,8 @@ function createPopovers() {
       styles.getPropertyValue("clip-path") !== null &&
       /clip-path/.test(showProperties)
     ) {
-      content += `<tr class="css-clip-path"><td>clip-path:</td>` + `<td>${styles.getPropertyValue("clip-path")}</td></tr>`;
+      content +=
+        `<tr class="css-clip-path"><td>clip-path:</td>` + `<td>${escapeHtml(styles.getPropertyValue("clip-path"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("color") &&
@@ -399,7 +416,9 @@ function createPopovers() {
       styles.getPropertyValue("column-gap") !== null &&
       /column-gap/.test(showProperties)
     ) {
-      content += `<tr class="css-column-gap"><td>column-gap:</td>` + `<td>${styles.getPropertyValue("column-gap")}</td></tr>`;
+      content +=
+        `<tr class="css-column-gap"><td>column-gap:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("column-gap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("color-scheme") &&
@@ -409,7 +428,8 @@ function createPopovers() {
       /color-scheme/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-color-scheme"><td>color-scheme:</td>` + `<td>${styles.getPropertyValue("color-scheme")}</td></tr>`;
+        `<tr class="css-color-scheme"><td>color-scheme:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("color-scheme"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("cursor") &&
@@ -418,7 +438,7 @@ function createPopovers() {
       styles.getPropertyValue("cursor") !== null &&
       /cursor/.test(showProperties)
     ) {
-      content += `<tr class="css-cursor"><td>cursor:</td>` + `<td>${styles.getPropertyValue("cursor")}</td></tr>`;
+      content += `<tr class="css-cursor"><td>cursor:</td>` + `<td>${escapeHtml(styles.getPropertyValue("cursor"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("display") &&
@@ -427,7 +447,8 @@ function createPopovers() {
       styles.getPropertyValue("display") !== null &&
       /display/.test(showProperties)
     ) {
-      content += `<tr class="css-display"><td>display:</td>` + `<td>${styles.getPropertyValue("display")}</td></tr>`;
+      content +=
+        `<tr class="css-display"><td>display:</td>` + `<td>${escapeHtml(styles.getPropertyValue("display"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("filter") &&
@@ -436,7 +457,7 @@ function createPopovers() {
       styles.getPropertyValue("filter") !== null &&
       /(?<!-)\bfilter\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-filter"><td>filter:</td>` + `<td>${styles.getPropertyValue("filter")}</td></tr>`;
+      content += `<tr class="css-filter"><td>filter:</td>` + `<td>${escapeHtml(styles.getPropertyValue("filter"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("float") &&
@@ -445,7 +466,7 @@ function createPopovers() {
       styles.getPropertyValue("float") !== null &&
       /float/.test(showProperties)
     ) {
-      content += `<tr class="css-float"><td>float:</td>` + `<td>${styles.getPropertyValue("float")}</td></tr>`;
+      content += `<tr class="css-float"><td>float:</td>` + `<td>${escapeHtml(styles.getPropertyValue("float"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("flex-direction") &&
@@ -456,7 +477,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-flex-direction"><td>flex-direction:</td>` +
-        `<td>${styles.getPropertyValue("flex-direction")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("flex-direction"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("flex-wrap") &&
@@ -465,7 +486,8 @@ function createPopovers() {
       styles.getPropertyValue("flex-wrap") !== null &&
       /flex-wrap/.test(showProperties)
     ) {
-      content += `<tr class="css-flex-wrap"><td>flex-wrap:</td>` + `<td>${styles.getPropertyValue("flex-wrap")}</td></tr>`;
+      content +=
+        `<tr class="css-flex-wrap"><td>flex-wrap:</td>` + `<td>${escapeHtml(styles.getPropertyValue("flex-wrap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("font-family") &&
@@ -475,7 +497,8 @@ function createPopovers() {
       /font-family/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-font-family"><td>font-family:</td>` + `<td>${styles.getPropertyValue("font-family")}</td></tr>`;
+        `<tr class="css-font-family"><td>font-family:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("font-family"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("font-size") &&
@@ -484,7 +507,8 @@ function createPopovers() {
       styles.getPropertyValue("font-size") !== null &&
       !/font-size/.test(hideProperties)
     ) {
-      content += `<tr class="css-font-size"><td>font-size:</td>` + `<td>${styles.getPropertyValue("font-size")}</td></tr>`;
+      content +=
+        `<tr class="css-font-size"><td>font-size:</td>` + `<td>${escapeHtml(styles.getPropertyValue("font-size"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("font-style") &&
@@ -494,7 +518,9 @@ function createPopovers() {
       styles.getPropertyValue("font-style") !== null &&
       !/font-style/.test(hideProperties)
     ) {
-      content += `<tr class="css-font-style"><td>font-style:</td>` + `<td>${styles.getPropertyValue("font-style")}</td></tr>`;
+      content +=
+        `<tr class="css-font-style"><td>font-style:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("font-style"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("font-weight") &&
@@ -505,7 +531,8 @@ function createPopovers() {
       !/font-weight/.test(hideProperties)
     ) {
       content +=
-        `<tr class="css-font-weight"><td>font-weight:</td>` + `<td>${styles.getPropertyValue("font-weight")}</td></tr>`;
+        `<tr class="css-font-weight"><td>font-weight:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("font-weight"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("font-variant") &&
@@ -515,7 +542,8 @@ function createPopovers() {
       /font-variant/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-font-variant"><td>font-variant:</td>` + `<td>${styles.getPropertyValue("font-variant")}</td></tr>`;
+        `<tr class="css-font-variant"><td>font-variant:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("font-variant"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("gap") &&
@@ -525,7 +553,7 @@ function createPopovers() {
       styles.getPropertyValue("gap") !== null &&
       /(?<!-)\bgap\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-gap"><td>gap:</td>` + `<td>${styles.getPropertyValue("gap")}</td></tr>`;
+      content += `<tr class="css-gap"><td>gap:</td>` + `<td>${escapeHtml(styles.getPropertyValue("gap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("grid-auto-flow") &&
@@ -536,7 +564,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-grid-auto-flow"><td>grid-auto-flow:</td>` +
-        `<td>${styles.getPropertyValue("grid-auto-flow")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("grid-auto-flow"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("grid-column") &&
@@ -546,7 +574,8 @@ function createPopovers() {
       /grid-column/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-grid-column"><td>grid-column:</td>` + `<td>${styles.getPropertyValue("grid-column")}</td></tr>`;
+        `<tr class="css-grid-column"><td>grid-column:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("grid-column"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("grid-row") &&
@@ -555,7 +584,8 @@ function createPopovers() {
       styles.getPropertyValue("grid-row") !== null &&
       /grid-row/.test(showProperties)
     ) {
-      content += `<tr class="css-grid-row"><td>grid-row:</td>` + `<td>${styles.getPropertyValue("grid-row")}</td></tr>`;
+      content +=
+        `<tr class="css-grid-row"><td>grid-row:</td>` + `<td>${escapeHtml(styles.getPropertyValue("grid-row"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("grid-template-columns") &&
@@ -566,7 +596,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-grid-template-columns"><td>grid-template-columns:</td>` +
-        `<td>${styles.getPropertyValue("grid-template-columns")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("grid-template-columns"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("grid-template-rows") &&
@@ -577,7 +607,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-grid-template-rows"><td>grid-template-rows:</td>` +
-        `<td>${styles.getPropertyValue("grid-template-rows")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("grid-template-rows"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("height") &&
@@ -586,7 +616,7 @@ function createPopovers() {
       styles.getPropertyValue("height") !== null &&
       !/(?<!-)\bheight\b(?!-)/.test(hideProperties)
     ) {
-      content += `<tr class="css-height"><td>height:</td>` + `<td>${styles.getPropertyValue("height")}</td></tr>`;
+      content += `<tr class="css-height"><td>height:</td>` + `<td>${escapeHtml(styles.getPropertyValue("height"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("hyphens") &&
@@ -595,7 +625,8 @@ function createPopovers() {
       styles.getPropertyValue("hyphens") !== null &&
       /hyphens/.test(showProperties)
     ) {
-      content += `<tr class="css-hyphens"><td>hyphens:</td>` + `<td>${styles.getPropertyValue("hyphens")}</td></tr>`;
+      content +=
+        `<tr class="css-hyphens"><td>hyphens:</td>` + `<td>${escapeHtml(styles.getPropertyValue("hyphens"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("isolation") &&
@@ -604,7 +635,8 @@ function createPopovers() {
       styles.getPropertyValue("isolation") !== null &&
       /isolation/.test(showProperties)
     ) {
-      content += `<tr class="css-isolation"><td>isolation:</td>` + `<td>${styles.getPropertyValue("isolation")}</td></tr>`;
+      content +=
+        `<tr class="css-isolation"><td>isolation:</td>` + `<td>${escapeHtml(styles.getPropertyValue("isolation"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("justify-content") &&
@@ -617,7 +649,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-justify-content"><td>justify-content:</td>` +
-        `<td>${styles.getPropertyValue("justify-content")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("justify-content"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("justify-items") &&
@@ -628,7 +660,8 @@ function createPopovers() {
       /justify-items/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-justify-items"><td>justify-items:</td>` + `<td>${styles.getPropertyValue("justify-items")}</td></tr>`;
+        `<tr class="css-justify-items"><td>justify-items:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("justify-items"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("justify-self") &&
@@ -639,7 +672,8 @@ function createPopovers() {
       /justify-self/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-justify-self"><td>justify-self:</td>` + `<td>${styles.getPropertyValue("justify-self")}</td></tr>`;
+        `<tr class="css-justify-self"><td>justify-self:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("justify-self"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("letter-spacing") &&
@@ -650,7 +684,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-letter-spacing"><td>letter-spacing:</td>` +
-        `<td>${styles.getPropertyValue("letter-spacing")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("letter-spacing"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("line-break") &&
@@ -659,7 +693,9 @@ function createPopovers() {
       styles.getPropertyValue("line-break") !== null &&
       /line-break/.test(showProperties)
     ) {
-      content += `<tr class="css-line-break"><td>line-break:</td>` + `<td>${styles.getPropertyValue("line-break")}</td></tr>`;
+      content +=
+        `<tr class="css-line-break"><td>line-break:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("line-break"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("line-height") &&
@@ -669,7 +705,8 @@ function createPopovers() {
       /line-height/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-line-height"><td>line-height:</td>` + `<td>${styles.getPropertyValue("line-height")}</td></tr>`;
+        `<tr class="css-line-height"><td>line-height:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("line-height"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("list-style") &&
@@ -678,7 +715,9 @@ function createPopovers() {
       styles.getPropertyValue("list-style") !== null &&
       /list-style/.test(showProperties)
     ) {
-      content += `<tr class="css-list-style"><td>list-style:</td>` + `<td>${styles.getPropertyValue("list-style")}</td></tr>`;
+      content +=
+        `<tr class="css-list-style"><td>list-style:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("list-style"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("margin") &&
@@ -688,7 +727,7 @@ function createPopovers() {
       styles.getPropertyValue("margin") !== null &&
       !/(?<!-)\bmargin\b(?!-)/.test(hideProperties)
     ) {
-      content += `<tr class="css-margin"><td>margin:</td>` + `<td>${styles.getPropertyValue("margin")}</td></tr>`;
+      content += `<tr class="css-margin"><td>margin:</td>` + `<td>${escapeHtml(styles.getPropertyValue("margin"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("margin-bottom") &&
@@ -699,7 +738,8 @@ function createPopovers() {
       /margin-bottom/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-margin-bottom"><td>margin-bottom:</td>` + `<td>${styles.getPropertyValue("margin-bottom")}</td></tr>`;
+        `<tr class="css-margin-bottom"><td>margin-bottom:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("margin-bottom"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("margin-left") &&
@@ -710,7 +750,8 @@ function createPopovers() {
       /margin-left/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-margin-left"><td>margin-left:</td>` + `<td>${styles.getPropertyValue("margin-left")}</td></tr>`;
+        `<tr class="css-margin-left"><td>margin-left:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("margin-left"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("margin-right") &&
@@ -721,7 +762,8 @@ function createPopovers() {
       /margin-right/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-margin-right"><td>margin-right:</td>` + `<td>${styles.getPropertyValue("margin-right")}</td></tr>`;
+        `<tr class="css-margin-right"><td>margin-right:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("margin-right"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("margin-top") &&
@@ -731,7 +773,9 @@ function createPopovers() {
       styles.getPropertyValue("margin-top") !== null &&
       /margin-top/.test(showProperties)
     ) {
-      content += `<tr class="css-margin-top"><td>margin-top:</td>` + `<td>${styles.getPropertyValue("margin-top")}</td></tr>`;
+      content +=
+        `<tr class="css-margin-top"><td>margin-top:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("margin-top"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("max-height") &&
@@ -740,7 +784,9 @@ function createPopovers() {
       styles.getPropertyValue("max-height") !== null &&
       !/max-height/.test(hideProperties)
     ) {
-      content += `<tr class="css-max-height"><td>max-height:</td>` + `<td>${styles.getPropertyValue("max-height")}</td></tr>`;
+      content +=
+        `<tr class="css-max-height"><td>max-height:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("max-height"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("max-width") &&
@@ -749,7 +795,8 @@ function createPopovers() {
       styles.getPropertyValue("max-width") !== null &&
       !/max-width/.test(hideProperties)
     ) {
-      content += `<tr class="css-max-width"><td>max-width:</td>` + `<td>${styles.getPropertyValue("max-width")}</td></tr>`;
+      content +=
+        `<tr class="css-max-width"><td>max-width:</td>` + `<td>${escapeHtml(styles.getPropertyValue("max-width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("min-height") &&
@@ -759,7 +806,9 @@ function createPopovers() {
       styles.getPropertyValue("min-height") !== null &&
       /min-height/.test(showProperties)
     ) {
-      content += `<tr class="css-min-height"><td>min-height:</td>` + `<td>${styles.getPropertyValue("min-height")}</td></tr>`;
+      content +=
+        `<tr class="css-min-height"><td>min-height:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("min-height"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("min-width") &&
@@ -769,7 +818,8 @@ function createPopovers() {
       styles.getPropertyValue("min-width") !== null &&
       /min-width/.test(showProperties)
     ) {
-      content += `<tr class="css-min-width"><td>min-width:</td>` + `<td>${styles.getPropertyValue("min-width")}</td></tr>`;
+      content +=
+        `<tr class="css-min-width"><td>min-width:</td>` + `<td>${escapeHtml(styles.getPropertyValue("min-width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("opacity") &&
@@ -779,7 +829,8 @@ function createPopovers() {
       styles.getPropertyValue("opacity") !== null &&
       !/opacity/.test(hideProperties)
     ) {
-      content += `<tr class="css-opacity"><td>opacity:</td>` + `<td>${styles.getPropertyValue("opacity")}</td></tr>`;
+      content +=
+        `<tr class="css-opacity"><td>opacity:</td>` + `<td>${escapeHtml(styles.getPropertyValue("opacity"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("object-fit") &&
@@ -788,7 +839,9 @@ function createPopovers() {
       styles.getPropertyValue("object-fit") !== null &&
       /object-fit/.test(showProperties)
     ) {
-      content += `<tr class="css-object-fit"><td>object-fit:</td>` + `<td>${styles.getPropertyValue("object-fit")}</td></tr>`;
+      content +=
+        `<tr class="css-object-fit"><td>object-fit:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("object-fit"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("object-position") &&
@@ -799,7 +852,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-object-position"><td>object-position:</td>` +
-        `<td>${styles.getPropertyValue("object-position")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("object-position"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("outline") &&
@@ -808,7 +861,8 @@ function createPopovers() {
       styles.getPropertyValue("outline") !== null &&
       /(?<!-)\boutline\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-outline"><td>outline:</td>` + `<td>${styles.getPropertyValue("outline")}</td></tr>`;
+      content +=
+        `<tr class="css-outline"><td>outline:</td>` + `<td>${escapeHtml(styles.getPropertyValue("outline"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("outline-offset") &&
@@ -819,7 +873,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-outline-offset"><td>outline-offset:</td>` +
-        `<td>${styles.getPropertyValue("outline-offset")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("outline-offset"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("overflow") &&
@@ -827,7 +881,8 @@ function createPopovers() {
       styles.getPropertyValue("overflow") !== null &&
       /(?<!-)\boverflow\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-overflow"><td>overflow:</td>` + `<td>${styles.getPropertyValue("overflow")}</td></tr>`;
+      content +=
+        `<tr class="css-overflow"><td>overflow:</td>` + `<td>${escapeHtml(styles.getPropertyValue("overflow"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("overflow-x") &&
@@ -835,7 +890,9 @@ function createPopovers() {
       styles.getPropertyValue("overflow-x") !== null &&
       /(?<!-)\boverflow-x\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-overflow-x"><td>overflow-x:</td>` + `<td>${styles.getPropertyValue("overflow-x")}</td></tr>`;
+      content +=
+        `<tr class="css-overflow-x"><td>overflow-x:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("overflow-x"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("overflow-y") &&
@@ -843,7 +900,9 @@ function createPopovers() {
       styles.getPropertyValue("overflow-y") !== null &&
       /(?<!-)\boverflow-y\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-overflow-y"><td>overflow-y:</td>` + `<td>${styles.getPropertyValue("overflow-y")}</td></tr>`;
+      content +=
+        `<tr class="css-overflow-y"><td>overflow-y:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("overflow-y"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("overflow-wrap") &&
@@ -853,7 +912,8 @@ function createPopovers() {
       /overflow-wrap/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-overflow-wrap"><td>overflow-wrap:</td>` + `<td>${styles.getPropertyValue("overflow-wrap")}</td></tr>`;
+        `<tr class="css-overflow-wrap"><td>overflow-wrap:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("overflow-wrap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("pointer-events") &&
@@ -864,7 +924,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-pointer-events"><td>pointer-events:</td>` +
-        `<td>${styles.getPropertyValue("pointer-events")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("pointer-events"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("padding") &&
@@ -873,7 +933,8 @@ function createPopovers() {
       styles.getPropertyValue("padding") !== null &&
       /(?<!-)\bpadding\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-padding"><td>padding:</td>` + `<td>${styles.getPropertyValue("padding")}</td></tr>`;
+      content +=
+        `<tr class="css-padding"><td>padding:</td>` + `<td>${escapeHtml(styles.getPropertyValue("padding"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("place-content") &&
@@ -884,7 +945,8 @@ function createPopovers() {
       /place-content/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-place-content"><td>place-content:</td>` + `<td>${styles.getPropertyValue("place-content")}</td></tr>`;
+        `<tr class="css-place-content"><td>place-content:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("place-content"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("place-items") &&
@@ -895,7 +957,8 @@ function createPopovers() {
       /place-items/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-place-items"><td>place-items:</td>` + `<td>${styles.getPropertyValue("place-items")}</td></tr>`;
+        `<tr class="css-place-items"><td>place-items:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("place-items"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("position") &&
@@ -903,7 +966,8 @@ function createPopovers() {
       styles.getPropertyValue("position") !== null &&
       /(?<!-)\bposition\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-position"><td>position:</td>` + `<td>${styles.getPropertyValue("position")}</td></tr>`;
+      content +=
+        `<tr class="css-position"><td>position:</td>` + `<td>${escapeHtml(styles.getPropertyValue("position"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("row-gap") &&
@@ -913,7 +977,8 @@ function createPopovers() {
       styles.getPropertyValue("row-gap") !== null &&
       /row-gap/.test(showProperties)
     ) {
-      content += `<tr class="css-row-gap"><td>row-gap:</td>` + `<td>${styles.getPropertyValue("row-gap")}</td></tr>`;
+      content +=
+        `<tr class="css-row-gap"><td>row-gap:</td>` + `<td>${escapeHtml(styles.getPropertyValue("row-gap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-align") &&
@@ -923,7 +988,9 @@ function createPopovers() {
       styles.getPropertyValue("text-align") !== null &&
       /text-align/.test(showProperties)
     ) {
-      content += `<tr class="css-text-align"><td>text-align:</td>` + `<td>${styles.getPropertyValue("text-align")}</td></tr>`;
+      content +=
+        `<tr class="css-text-align"><td>text-align:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("text-align"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-decoration") &&
@@ -934,7 +1001,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-text-decoration"><td>text-decoration:</td>` +
-        `<td>${styles.getPropertyValue("text-decoration")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("text-decoration"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-decoration-thickness") &&
@@ -946,7 +1013,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-text-decoration-thickness"><td>text-decoration-thickness:</td>` +
-        `<td>${styles.getPropertyValue("text-decoration-thickness")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("text-decoration-thickness"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-indent") &&
@@ -956,7 +1023,8 @@ function createPopovers() {
       /text-indent/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-text-indent"><td>text-indent:</td>` + `<td>${styles.getPropertyValue("text-indent")}</td></tr>`;
+        `<tr class="css-text-indent"><td>text-indent:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("text-indent"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-shadow") &&
@@ -966,7 +1034,8 @@ function createPopovers() {
       /text-shadow/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-text-shadow"><td>text-shadow:</td>` + `<td>${styles.getPropertyValue("text-shadow")}</td></tr>`;
+        `<tr class="css-text-shadow"><td>text-shadow:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("text-shadow"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-overflow") &&
@@ -976,7 +1045,8 @@ function createPopovers() {
       /text-overflow/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-text-overflow"><td>text-overflow:</td>` + `<td>${styles.getPropertyValue("text-overflow")}</td></tr>`;
+        `<tr class="css-text-overflow"><td>text-overflow:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("text-overflow"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-transform") &&
@@ -987,7 +1057,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-text-transform"><td>text-transform:</td>` +
-        `<td>${styles.getPropertyValue("text-transform")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("text-transform"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-underline-offset") &&
@@ -998,7 +1068,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-text-underline-offset"><td>text-underline-offset:</td>` +
-        `<td>${styles.getPropertyValue("text-underline-offset")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("text-underline-offset"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("text-wrap") &&
@@ -1007,7 +1077,8 @@ function createPopovers() {
       styles.getPropertyValue("text-wrap") !== null &&
       /text-wrap/.test(showProperties)
     ) {
-      content += `<tr class="css-text-wrap"><td>text-wrap:</td>` + `<td>${styles.getPropertyValue("text-wrap")}</td></tr>`;
+      content +=
+        `<tr class="css-text-wrap"><td>text-wrap:</td>` + `<td>${escapeHtml(styles.getPropertyValue("text-wrap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transform") &&
@@ -1016,7 +1087,8 @@ function createPopovers() {
       styles.getPropertyValue("transform") !== null &&
       /(?<!-)\btransform\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-transform"><td>transform:</td>` + `<td>${styles.getPropertyValue("transform")}</td></tr>`;
+      content +=
+        `<tr class="css-transform"><td>transform:</td>` + `<td>${escapeHtml(styles.getPropertyValue("transform"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transform-origin") &&
@@ -1028,7 +1100,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-transform-origin"><td>transform-origin:</td>` +
-        `<td>${styles.getPropertyValue("transform-origin")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("transform-origin"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transition") &&
@@ -1037,7 +1109,9 @@ function createPopovers() {
       styles.getPropertyValue("transition") !== null &&
       /(?<!-)\btransition\b(?!-)/.test(showProperties)
     ) {
-      content += `<tr class="css-transition"><td>transition:</td>` + `<td>${styles.getPropertyValue("transition")}</td></tr>`;
+      content +=
+        `<tr class="css-transition"><td>transition:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("transition"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transition-delay") &&
@@ -1048,7 +1122,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-transition-delay"><td>transition-delay:</td>` +
-        `<td>${styles.getPropertyValue("transition-delay")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("transition-delay"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transition-duration") &&
@@ -1059,7 +1133,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-transition-duration"><td>transition-duration:</td>` +
-        `<td>${styles.getPropertyValue("transition-duration")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("transition-duration"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transition-property") &&
@@ -1071,7 +1145,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-transition-property"><td>transition-property:</td>` +
-        `<td>${styles.getPropertyValue("transition-property")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("transition-property"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("transition-timing-function") &&
@@ -1082,7 +1156,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-transition-timing-function"><td>transition-timing-function:</td>` +
-        `<td>${styles.getPropertyValue("transition-timing-function")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("transition-timing-function"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("backdrop-filter") &&
@@ -1093,7 +1167,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-backdrop-filter"><td>backdrop-filter:</td>` +
-        `<td>${styles.getPropertyValue("backdrop-filter")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("backdrop-filter"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("user-select") &&
@@ -1102,7 +1176,8 @@ function createPopovers() {
       /user-select/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-user-select"><td>user-select:</td>` + `<td>${styles.getPropertyValue("user-select")}</td></tr>`;
+        `<tr class="css-user-select"><td>user-select:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("user-select"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("vertical-align") &&
@@ -1113,7 +1188,7 @@ function createPopovers() {
     ) {
       content +=
         `<tr class="css-vertical-align"><td>vertical-align:</td>` +
-        `<td>${styles.getPropertyValue("vertical-align")}</td></tr>`;
+        `<td>${escapeHtml(styles.getPropertyValue("vertical-align"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("white-space") &&
@@ -1124,7 +1199,8 @@ function createPopovers() {
       /white-space/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-white-space"><td>white-space:</td>` + `<td>${styles.getPropertyValue("white-space")}</td></tr>`;
+        `<tr class="css-white-space"><td>white-space:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("white-space"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("writing-mode") &&
@@ -1134,7 +1210,8 @@ function createPopovers() {
       /writing-mode/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-writing-mode"><td>writing-mode:</td>` + `<td>${styles.getPropertyValue("writing-mode")}</td></tr>`;
+        `<tr class="css-writing-mode"><td>writing-mode:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("writing-mode"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("will-change") &&
@@ -1144,7 +1221,8 @@ function createPopovers() {
       /will-change/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-will-change"><td>will-change:</td>` + `<td>${styles.getPropertyValue("will-change")}</td></tr>`;
+        `<tr class="css-will-change"><td>will-change:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("will-change"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("width") &&
@@ -1153,7 +1231,7 @@ function createPopovers() {
       styles.getPropertyValue("width") !== null &&
       !/(?<!-)\bwidth\b(?!-)/.test(hideProperties)
     ) {
-      content += `<tr class="css-width"><td>width:</td>` + `<td>${styles.getPropertyValue("width")}</td></tr>`;
+      content += `<tr class="css-width"><td>width:</td>` + `<td>${escapeHtml(styles.getPropertyValue("width"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("word-break") &&
@@ -1162,7 +1240,9 @@ function createPopovers() {
       styles.getPropertyValue("word-break") !== null &&
       /word-break/.test(showProperties)
     ) {
-      content += `<tr class="css-word-break"><td>word-break:</td>` + `<td>${styles.getPropertyValue("word-break")}</td></tr>`;
+      content +=
+        `<tr class="css-word-break"><td>word-break:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("word-break"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("word-spacing") &&
@@ -1172,7 +1252,8 @@ function createPopovers() {
       /word-spacing/.test(showProperties)
     ) {
       content +=
-        `<tr class="css-word-spacing"><td>word-spacing:</td>` + `<td>${styles.getPropertyValue("word-spacing")}</td></tr>`;
+        `<tr class="css-word-spacing"><td>word-spacing:</td>` +
+        `<td>${escapeHtml(styles.getPropertyValue("word-spacing"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("word-wrap") &&
@@ -1181,7 +1262,8 @@ function createPopovers() {
       styles.getPropertyValue("word-wrap") !== null &&
       /word-wrap/.test(showProperties)
     ) {
-      content += `<tr class="css-word-wrap"><td>word-wrap:</td>` + `<td>${styles.getPropertyValue("word-wrap")}</td></tr>`;
+      content +=
+        `<tr class="css-word-wrap"><td>word-wrap:</td>` + `<td>${escapeHtml(styles.getPropertyValue("word-wrap"))}</td></tr>`;
     }
     if (
       styles.getPropertyValue("z-index") &&
@@ -1190,7 +1272,8 @@ function createPopovers() {
       styles.getPropertyValue("z-index") !== null &&
       /z-index/.test(showProperties)
     ) {
-      content += `<tr class="css-z-index"><td>z-index:</td>` + `<td>${styles.getPropertyValue("z-index")}</td></tr>`;
+      content +=
+        `<tr class="css-z-index"><td>z-index:</td>` + `<td>${escapeHtml(styles.getPropertyValue("z-index"))}</td></tr>`;
     }
     content +=
       "</table>" +
@@ -1238,7 +1321,7 @@ function createPopovers() {
     function rgbToHex(rgb) {
       const match = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
       if (!match) {
-        return rgb;
+        return escapeHtml(rgb);
       }
       return `#${hex(match[1])}${hex(match[2])}${hex(match[3])}`;
     }
@@ -1249,8 +1332,28 @@ function createPopovers() {
   });
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function initPopovers() {
+  createPopovers();
+  if (typeof bootstrap === "undefined" || typeof bootstrap.Popover !== "function") {
+    window.addEventListener("load", createPopovers, { once: true });
+  }
+}
+
 // Initial creation of popovers
-createPopovers();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPopovers, { once: true });
+} else {
+  initPopovers();
+}
 
 function shouldRefreshPopovers(mutation) {
   if (mutation.type === "attributes") {

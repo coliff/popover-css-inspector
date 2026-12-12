@@ -44,11 +44,11 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@size-limit/file": "14.3.0",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.14.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
     "htmlhint": "1.9.2",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "size-limit": "14.3.0",
     "terser": "5.51.4"
   },
