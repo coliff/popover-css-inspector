@@ -1,0 +1,108 @@
+---
+name: PR Review (Ollama Pro)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollama-pro-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  inline-review:
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      approved: ${{ steps.review.outputs.approved }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run Inline PR Review
+        id: review
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+          AUTO_APPROVE_AUTHORS: ${{ vars.AUTO_APPROVE_AUTHORS || 'coliff,dependabot[bot]' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$OLLAMA_API_KEY" ] && [ "$ACTOR" = "dependabot[bot]" ]; then
+            echo "::notice::OLLAMA_API_KEY is not available to Dependabot runs; skipping the review."
+            exit 0
+          fi
+
+          PATHSPECS=(
+            ":!package-lock.json"
+            ":!pnpm-lock.yaml"
+            ":!yarn.lock"
+            ":!bun.lock"
+            ":!bun.lockb"
+            ":!Cargo.lock"
+            ":!Gemfile.lock"
+            ":!poetry.lock"
+            ":!Pipfile.lock"
+            ":!composer.lock"
+            ":!go.sum"
+            ":!dist/**"
+            ":!build/**"
+            ":!out/**"
+            ":!coverage/**"
+            ":!*.min.*"
+            ":!*.map"
+            ":!*.snap"
+            ":!*.generated.*"
+            ":!*_generated.*"
+            ":!*.g.dart"
+            ":!*.pb.go"
+          )
+
+          git -c core.quotePath=false diff -U10 "origin/$BASE_REF...HEAD" -- . "${PATHSPECS[@]}" > pr.diff
+
+          for f in AGENTS.md .github/AGENTS.md; do
+            if git cat-file -e "origin/$BASE_REF:$f" 2>/dev/null; then
+              printf '### %s\n\n' "$f"
+              git show "origin/$BASE_REF:$f"
+              printf '\n\n'
+            fi
+          done > guidelines.md
+
+          git show "origin/$BASE_REF:.github/scripts/pr_review.py" > "$RUNNER_TEMP/pr_review.py"
+          python3 "$RUNNER_TEMP/pr_review.py"
+
+  auto-merge:
+    needs: inline-review
+    if: needs.inline-review.outputs.approved == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge
+        run: gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || github.token }}

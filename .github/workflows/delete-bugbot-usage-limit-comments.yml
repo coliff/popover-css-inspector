@@ -1,0 +1,37 @@
+---
+name: Delete Bugbot usage limit comments
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  delete:
+    if: >-
+      github.event.comment.user.login == 'cursor[bot]' &&
+      contains(github.event.comment.body, 'Bugbot couldn') &&
+      contains(github.event.comment.body, 'usage limit reached')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const params = {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              comment_id: context.payload.comment.id,
+            }
+            if (context.eventName === "pull_request_review_comment") {
+              await github.rest.pulls.deleteReviewComment(params)
+            } else {
+              await github.rest.issues.deleteComment(params)
+            }
+            core.info(`Deleted Bugbot comment ${context.payload.comment.html_url}`)
