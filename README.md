@@ -162,6 +162,7 @@ These CSS properties are hidden by default and are only shown when included in `
 | `padding`                    | `data-css-inspector-show="padding"`                    |
 | `place-content`              | `data-css-inspector-show="place-content"`              |
 | `place-items`                | `data-css-inspector-show="place-items"`                |
+| `placeholder-color`          | `data-css-inspector-show="placeholder-color"`          |
 | `pointer-events`             | `data-css-inspector-show="pointer-events"`             |
 | `position`                   | `data-css-inspector-show="position"`                   |
 | `row-gap`                    | `data-css-inspector-show="row-gap"`                    |
@@ -190,6 +191,8 @@ These CSS properties are hidden by default and are only shown when included in `
 | `word-spacing`               | `data-css-inspector-show="word-spacing"`               |
 | `word-wrap`                  | `data-css-inspector-show="word-wrap"`                  |
 | `z-index`                    | `data-css-inspector-show="z-index"`                    |
+
+For inputs with placeholder text, `placeholder-color` shows the computed `color` of `::placeholder` separately from the input text color.
 
 ## Browser support
 

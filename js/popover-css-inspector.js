@@ -409,6 +409,20 @@ function createPopovers() {
         `<div class="css-swatch" style="background-color:${rgbToHex(color)}"></div><code>${rgbToHex(color)}</code></td></tr>`;
     }
     if (
+      popoverTriggerEl instanceof HTMLInputElement &&
+      popoverTriggerEl.placeholder &&
+      /^(text|search|url|tel|email|password)$/.test(popoverTriggerEl.type) &&
+      /(?:^|\s)placeholder-color(?:\s|$)/.test(showProperties)
+    ) {
+      const placeholderColor = window.getComputedStyle(popoverTriggerEl, "::placeholder").getPropertyValue("color");
+      if (placeholderColor) {
+        const value = rgbToHex(placeholderColor);
+        content +=
+          `<tr class="css-placeholder-color"><td>placeholder-color:</td>` +
+          `<td><div class="css-swatch" style="background-color:${value}"></div><code>${value}</code></td></tr>`;
+      }
+    }
+    if (
       styles.getPropertyValue("column-gap") &&
       styles.getPropertyValue("column-gap") !== "normal" &&
       styles.getPropertyValue("column-gap") !== "0px" &&
@@ -1381,7 +1395,14 @@ const popoverObserver = new MutationObserver((mutations) => {
 // Start observing theme and DOM changes
 popoverObserver.observe(document.documentElement, {
   attributeOldValue: true,
-  attributeFilter: ["data-bs-theme", "data-bs-custom-class", "data-css-inspector-show", "data-css-inspector-hide"],
+  attributeFilter: [
+    "data-bs-theme",
+    "data-bs-custom-class",
+    "data-css-inspector-show",
+    "data-css-inspector-hide",
+    "placeholder",
+    "type",
+  ],
   attributes: true,
   childList: true,
   subtree: true,
